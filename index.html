@@ -222,7 +222,7 @@
       <div class="section-head">
         <p class="kicker">Кейсы</p>
         <h2>Как это выглядит на практике</h2>
-        <p class="section-sub">Два рабочих проекта, которые можно открыть и потрогать. Показываю цифры и решения, а не только картинки.</p>
+        <p class="section-sub">Два проекта, которые реально работают: сервис импорта прайсов и мини-приложение для заказов. Показываю цифры и решения, а не только картинки.</p>
       </div>
 
       <div class="case-list">
@@ -265,34 +265,51 @@
 
         <article class="case case-reverse">
           <div class="case-media case-media-2" aria-hidden="true">
-            <div class="mock-deck">
-              <div class="slide-mini">
-                <span class="mini-kicker">История</span>
-                <span class="mini-title">«Бархатные»<br>революции</span>
-                <span class="mini-rule"></span>
-                <span class="mini-sub">16 слайдов · заметки докладчика</span>
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-top">
+                  <span class="phone-app">Заказы</span>
+                  <span class="phone-badge">админ</span>
+                </div>
+                <div class="phone-body">
+                  <div class="order-card">
+                    <div class="order-head"><span>№ 1042</span><span class="order-status status-new">новая</span></div>
+                    <div class="order-title">Курсовая по веб-приложениям</div>
+                    <div class="order-meta">FastAPI · 12 дней · 6 500 ₽</div>
+                  </div>
+                  <div class="order-card">
+                    <div class="order-head"><span>№ 1041</span><span class="order-status status-work">в работе</span></div>
+                    <div class="order-title">Практика: база данных</div>
+                    <div class="order-meta">SQL · 5 дней · 2 400 ₽</div>
+                    <div class="order-bar"><i></i></div>
+                  </div>
+                </div>
+                <div class="phone-tabs"><span>Заявки</span><span>Чат</span><span>Чек</span></div>
               </div>
-              <div class="slide-mini slide-mini-2">
-                <span class="mini-kicker">Условия</span>
-                <div class="mini-bars"><i></i><i></i><i></i><i></i></div>
-              </div>
+            </div>
+            <div class="phone-float">
+              <span class="phone-float-label">Уведомление</span>
+              <strong>Статус обновлён</strong>
+              <span class="phone-float-sub">клиенту — в Telegram и MAX</span>
             </div>
           </div>
           <div class="case-body">
             <div class="case-top">
-              <span class="tag">Python · python-pptx</span>
-              <span class="tag tag-soft">личный проект</span>
+              <span class="tag">Python · FastAPI · SQLite</span>
+              <span class="tag tag-soft">рабочий проект</span>
             </div>
-            <h3>Генератор презентаций по тексту</h3>
-            <p>Скрипт собирает презентацию из описания: раскладка, палитра, типографика, заметки к каждому слайду. Правка текста — одна строка в коде, а не полчаса перетаскивания блоков.</p>
+            <h3>Мини-приложение заказов для Telegram и MAX</h3>
+            <p>Клиент заполняет анкету прямо в боте: тип работы, предмет, тема, срок и бюджет.
+               Дальше — статусы, чат с менеджером, предоплата и PDF-чек в одном окне.
+               Админ меняет статус в один тап, клиенту сразу приходит уведомление.</p>
             <ul class="case-facts">
-              <li><b>16</b> слайдов собираются за пару секунд</li>
-              <li>Единый стиль без «поехавших» отступов</li>
-              <li>Заметки докладчика и тайминг</li>
-              <li>Легко перекрасить под бренд</li>
+              <li><b>Один</b> бэкенд обслуживает Telegram и MAX</li>
+              <li>Анкета, чат, файлы и статусы — в одном окне</li>
+              <li>PDF-чек с кириллицей без внешних библиотек</li>
+              <li>Подпись initData проверяется через HMAC-SHA256</li>
             </ul>
             <div class="case-links">
-              <a href="#contact">Хочу такую же <span aria-hidden="true">→</span></a>
+              <a href="#contact">Заказать такого бота <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </article>
@@ -551,7 +568,7 @@
       <span class="brand-mark" aria-hidden="true">НК</span>
       <div>
         <strong>Никита Кормилин</strong>
-        <p>Сайты, боты и автоматизация · группа ИП-33</p>
+        <p>Сайты, боты и автоматизация · студент 4 курса</p>
       </div>
     </div>
     <nav class="footer-nav" aria-label="Навигация в подвале">
