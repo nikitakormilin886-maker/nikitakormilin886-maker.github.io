@@ -41,7 +41,7 @@ python -m http.server 8080
 | Что | Значение |
 |---|---|
 | Telegram | `@Nikitka21` → `t.me/Nikitka21` |
-| MAX | `web.max.ru/255734934` |
+| MAX | профиль `max.ru/u/f9LH…OFT8` |
 | Email | `nickitakormilin@yandex.ru` |
 | GitHub | `github.com/nikitakormilin886-maker` |
 | Адрес сайта | `https://nikitakormilin886-maker.github.io/` |
