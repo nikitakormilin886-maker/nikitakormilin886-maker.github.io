@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Никита Кормилин — сайты, Telegram- и MAX-боты">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#C9F26B" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#C9F26B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0A0B0D"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="72" y="70" width="1056" height="490" fill="none" stroke="#FFFFFF" stroke-opacity=".12" rx="24"/>
+
+  <circle cx="116" cy="120" r="5" fill="#C9F26B"/>
+  <text x="136" y="126" font-family="Segoe UI, Arial, sans-serif" font-size="18"
+        fill="#9BA0A7" letter-spacing="3">NIKITA.DEV</text>
+
+  <text x="112" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="76"
+        font-weight="700" fill="#F3F3EF" letter-spacing="-3">Сайты и боты,</text>
+  <text x="112" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="76"
+        font-weight="700" fill="#C9F26B" letter-spacing="-3">которые работают.</text>
+
+  <text x="112" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="26"
+        fill="#9BA0A7">Telegram · MAX · автоматизация на Python</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#C6CAD0">
+    <rect x="112" y="452" width="168" height="42" rx="21" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <text x="196" y="479" text-anchor="middle">Лендинги</text>
+    <rect x="294" y="452" width="168" height="42" rx="21" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <text x="378" y="479" text-anchor="middle">Telegram-боты</text>
+    <rect x="476" y="452" width="160" height="42" rx="21" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <text x="556" y="479" text-anchor="middle">MAX-боты</text>
+    <rect x="650" y="452" width="226" height="42" rx="21" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <text x="763" y="479" text-anchor="middle">Автоматизация</text>
+  </g>
+
+  <text x="112" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#F3F3EF">
+    Никита Кормилин
+  </text>
+  <text x="1088" y="545" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#737980">
+    прототип за 3 дня · запуск под ключ
+  </text>
+</svg>
