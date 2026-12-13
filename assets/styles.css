@@ -1330,6 +1330,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .terminal-body { font-size: 11.5px; padding: 18px; }
 }
 
+@media (max-width: 340px) {
+  h1 { font-size: 33px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

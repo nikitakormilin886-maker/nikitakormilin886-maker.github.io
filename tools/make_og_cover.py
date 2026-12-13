@@ -83,24 +83,20 @@ def main() -> None:
     tracked(draw, (136, 126), "NIKITA.DEV", font("segoeui.ttf", 18), MUTED + (255,), 3)
 
     # Заголовок.
-    draw.text((px(112), px(255)), "Сайты и боты,", font=font("segoeuib.ttf", 76),
+    draw.text((px(112), px(255)), "Сайты, боты и игры,", font=font("segoeuib.ttf", 76),
               fill=WHITE + (255,), anchor="ls")
     draw.text((px(112), px(340)), "которые работают.", font=font("segoeuib.ttf", 76),
               fill=LIME + (255,), anchor="ls")
 
     # Подзаголовок.
-    draw.text((px(112), px(405)), "Telegram · MAX · автоматизация на Python",
+    draw.text((px(112), px(405)), "Telegram · MAX · игры · Python",
               font=font("segoeui.ttf", 26), fill=MUTED + (255,), anchor="ls")
 
-    # Чипы услуг.
-    chips = [
-        (112, 168, "Лендинги"),
-        (294, 168, "Telegram-боты"),
-        (476, 160, "MAX-боты"),
-        (650, 226, "Автоматизация"),
-    ]
+    # Чипы услуг: ширина подстраивается под текст.
     chip_font = font("segoeui.ttf", 17)
-    for x, width, label in chips:
+    x = 112
+    for label in ("Сайты", "Боты", "Игры", "Веб-приложения"):
+        width = draw.textlength(label, font=chip_font) / S + 48
         draw.rounded_rectangle(
             [px(x), px(452), px(x + width), px(452 + 42)],
             radius=px(21),
@@ -115,6 +111,7 @@ def main() -> None:
             fill=CHIP_TEXT + (255,),
             anchor="ms",
         )
+        x += width + 14
 
     # Подпись и слоган.
     draw.text((px(112), px(545)), "Никита Кормилин", font=font("segoeui.ttf", 22),
