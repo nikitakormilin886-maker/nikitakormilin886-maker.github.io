@@ -109,18 +109,22 @@ def main() -> None:
         tile(draw, x, 850, side, radius=26)
         icon(draw, x + 30, 850 + 30, LIME + (255,), 1.8, size=48)
 
-    # Цифры.
-    stats = (("быстро", "делаем"), ("47", "автотестов"), ("1 окно", "на всё"))
-    for index, (value, label) in enumerate(stats):
-        cx = W / 2 + (index - 1) * 270
-        draw.text((px(cx), px(1090)), value, font=font("segoeuib.ttf", 54),
-                  fill=WHITE + (255,), anchor="ms")
-        draw.text((px(cx), px(1128)), label, font=font("segoeui.ttf", 22),
-                  fill=LABEL + (255,), anchor="ms")
+    # Три слова-обещания, без подписей.
+    words = ("быстро", "надёжно", "недорого")
+    column = 280
+    word_max = 220
+    size = 54
+    while size > 30 and any(
+        text_width(draw, word, font("segoeuib.ttf", size)) > word_max for word in words
+    ):
+        size -= 1
+    wfont = font("segoeuib.ttf", size)
+    for index, word in enumerate(words):
+        cx = W / 2 + (index - 1) * column
+        draw.text((px(cx), px(1112)), word, font=wfont, fill=WHITE + (255,), anchor="ms")
         if index:
-            x = cx - 135
-            draw.line([px(x), px(1054), px(x), px(1132)], fill=(255, 255, 255, 26), width=px(1))
-
+            x = cx - column / 2
+            draw.line([px(x), px(1072), px(x), px(1152)], fill=(255, 255, 255, 26), width=px(1))
     # Разделитель.
     draw.line([px(LEFT), px(1200), px(LEFT + CONTENT_WIDTH), px(1200)],
               fill=(255, 255, 255, 26), width=px(1))
