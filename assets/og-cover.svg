@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Никита Кормилин — сайты, боты и игры">
   <defs>
     <radialGradient id="glow" cx="50%" cy="0%" r="80%">
-      <stop offset="0%" stop-color="#C9F26B" stop-opacity=".22"/>
-      <stop offset="100%" stop-color="#C9F26B" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="1200" height="630" fill="#0A0B0D"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
   <rect x="72" y="70" width="1056" height="490" fill="none" stroke="#FFFFFF" stroke-opacity=".12" rx="24"/>
 
-  <circle cx="116" cy="120" r="5" fill="#C9F26B"/>
+  <circle cx="116" cy="120" r="5" fill="#A78BFA"/>
   <text x="136" y="126" font-family="Segoe UI, Arial, sans-serif" font-size="18"
         fill="#9BA0A7" letter-spacing="3">NIKITA.DEV</text>
 
   <text x="112" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="76"
         font-weight="700" fill="#F3F3EF" letter-spacing="-3">Сайты, боты и игры,</text>
   <text x="112" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="76"
-        font-weight="700" fill="#C9F26B" letter-spacing="-3">которые работают.</text>
+        font-weight="700" fill="#A78BFA" letter-spacing="-3">которые работают.</text>
 
   <text x="112" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="26"
         fill="#9BA0A7">Telegram · MAX · игры · Python</text>

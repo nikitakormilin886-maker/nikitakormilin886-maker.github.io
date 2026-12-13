@@ -110,7 +110,7 @@ def main() -> None:
         icon(draw, x + 30, 850 + 30, LIME + (255,), 1.8, size=48)
 
     # Цифры.
-    stats = (("3 дня", "до прототипа"), ("47", "автотестов"), ("1 окно", "на всё"))
+    stats = (("быстро", "делаем"), ("47", "автотестов"), ("1 окно", "на всё"))
     for index, (value, label) in enumerate(stats):
         cx = W / 2 + (index - 1) * 270
         draw.text((px(cx), px(1090)), value, font=font("segoeuib.ttf", 54),
