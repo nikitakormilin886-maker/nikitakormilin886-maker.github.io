@@ -571,6 +571,31 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-transform: uppercase;
 }
 
+/* Карточка во всю строку: текст слева, список — плашкой справа. */
+.card-wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 32px 56px;
+  align-items: center;
+  padding: 38px 40px;
+}
+.card-wide-text { min-width: 0; }
+.card-wide p {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 15px;
+}
+.card-wide .card-icon { margin-bottom: 18px; }
+.card-wide .ticks {
+  gap: 12px;
+  margin: 0;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .02);
+}
+
 /* ---------------------------------------------- cases */
 
 .case-list { display: grid; gap: 28px; }
@@ -1263,6 +1288,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .burger { display: block; }
   .header-actions .btn { display: none; }
   .contact-grid { grid-template-columns: 1fr; padding: 36px 28px; gap: 36px; }
+  .card-wide {
+    grid-template-columns: 1fr;
+    gap: 0;
+    align-items: start;
+    padding: 30px 28px 32px;
+  }
+  .card-wide .card-icon { margin-bottom: 20px; }
+  .card-wide p { max-width: none; }
+  .card-wide .ticks { margin-top: 24px; }
   .section { padding: 84px 0; }
   .wrap { width: calc(100% - 36px); }
 }
@@ -1272,6 +1306,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   h1 { font-size: 36px; }
   .cards-3 { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
+  .card-wide { padding: 26px 22px 28px; }
+  .card-wide .ticks { padding: 18px 18px; }
   .stack-groups { grid-template-columns: repeat(2, 1fr); }
   .hero-stats { gap: 20px; }
   .hero-stats div { min-width: calc(50% - 10px); }
