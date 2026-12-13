@@ -14,141 +14,44 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
+
+from brand import (
+    BG,
+    CARD_LINE,
+    CARD_TEXT,
+    INK,
+    LIME,
+    MUTED,
+    S,
+    WHITE,
+    add_glows,
+    font,
+    icon_bot,
+    icon_gamepad,
+    icon_globe,
+    icon_window,
+    px,
+    tracked,
+)
 
 W, H = 1200, 630
-S = 2  # рисуем в 2× и уменьшаем — гладкий текст и иконки
 
-BG = (10, 11, 13)
-WHITE = (243, 243, 239)
-LIME = (201, 242, 107)
-MUTED = (155, 160, 167)
-CARD_TEXT = (198, 202, 208)
-CARD_LINE = (255, 255, 255)
-INK = (16, 18, 12)
-
-FONTS = Path("C:/Windows/Fonts")
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "promo-banner.png"
-
-
-def px(value: float) -> int:
-    return int(round(value * S))
-
-
-def font(name: str, size: float) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(FONTS / name), px(size))
-
-
-def tracked(
-    draw: ImageDraw.ImageDraw,
-    xy: tuple[float, float],
-    text: str,
-    fnt: ImageFont.FreeTypeFont,
-    fill: tuple[int, int, int, int],
-    tracking: float,
-) -> float:
-    x, baseline = px(xy[0]), px(xy[1])
-    step = px(tracking)
-    for char in text:
-        draw.text((x, baseline), char, font=fnt, fill=fill, anchor="ls")
-        x += draw.textlength(char, font=fnt) + step
-    return x / S
-
-
-# ------------------------------------------------------------------ иконки
-
-
-def icon_globe(d: ImageDraw.ImageDraw, x: float, y: float, color, w: float) -> None:
-    d.ellipse([px(x), px(y), px(x + 28), px(y + 28)], outline=color, width=px(w))
-    d.ellipse([px(x + 9.5), px(y), px(x + 18.5), px(y + 28)], outline=color, width=px(w))
-    d.line([px(x), px(y + 14), px(x + 28), px(y + 14)], fill=color, width=px(w))
-
-
-def icon_bot(d: ImageDraw.ImageDraw, x: float, y: float, color, w: float) -> None:
-    d.line([px(x + 14), px(y + 6), px(x + 14), px(y + 1.5)], fill=color, width=px(w))
-    d.ellipse([px(x + 12.2), px(y - 0.5), px(x + 15.8), px(y + 3.1)], fill=color)
-    d.rounded_rectangle(
-        [px(x + 3), px(y + 6), px(x + 25), px(y + 27)],
-        radius=px(6),
-        outline=color,
-        width=px(w),
-    )
-    d.ellipse([px(x + 9), px(y + 13), px(x + 12), px(y + 16)], fill=color)
-    d.ellipse([px(x + 16), px(y + 13), px(x + 19), px(y + 16)], fill=color)
-    d.line([px(x + 10), px(y + 20.5), px(x + 18), px(y + 20.5)], fill=color, width=px(w))
-
-
-def icon_gamepad(d: ImageDraw.ImageDraw, x: float, y: float, color, w: float) -> None:
-    d.rounded_rectangle(
-        [px(x), px(y + 7), px(x + 28), px(y + 22)],
-        radius=px(7.5),
-        outline=color,
-        width=px(w),
-    )
-    d.line([px(x + 4.5), px(y + 14.5), px(x + 11.5), px(y + 14.5)], fill=color, width=px(w))
-    d.line([px(x + 8), px(y + 11), px(x + 8), px(y + 18)], fill=color, width=px(w))
-    d.ellipse([px(x + 18.5), px(y + 11.5), px(x + 21.5), px(y + 14.5)], fill=color)
-    d.ellipse([px(x + 22.5), px(y + 15.5), px(x + 25.5), px(y + 18.5)], fill=color)
-
-
-def icon_window(d: ImageDraw.ImageDraw, x: float, y: float, color, w: float) -> None:
-    d.rounded_rectangle(
-        [px(x + 2), px(y + 2), px(x + 26), px(y + 26)],
-        radius=px(4),
-        outline=color,
-        width=px(w),
-    )
-    d.line([px(x + 2), px(y + 9), px(x + 26), px(y + 9)], fill=color, width=px(w))
-    d.rectangle([px(x + 6.5), px(y + 13), px(x + 12), px(y + 18)], outline=color, width=px(w))
-    d.rectangle([px(x + 15.5), px(y + 13), px(x + 21), px(y + 18)], outline=color, width=px(w))
-    d.line([px(x + 6.5), px(y + 21.5), px(x + 21), px(y + 21.5)], fill=color, width=px(w))
-
-
-# ------------------------------------------------------------------ сборка
-
-
-def glow_mask(
-    size: tuple[int, int],
-    center: tuple[float, float],
-    radius: tuple[float, float],
-    strength: float,
-) -> Image.Image:
-    """Мягкое эллиптическое свечение: 255 в центре, плавно 0 к границе.
-
-    Считаем на сетке 1/6 разрешения и растягиваем — на глаз не отличить от
-    попиксельного расчёта, но в сотни раз быстрее.
-    """
-    step = 6
-    small = (max(2, size[0] // step), max(2, size[1] // step))
-    cx, cy = center[0] / step, center[1] / step
-    rx, ry = radius[0] / step, radius[1] / step
-
-    mask = Image.new("L", small, 0)
-    pixels = mask.load()
-    for y in range(small[1]):
-        dy = (y + 0.5 - cy) / ry
-        for x in range(small[0]):
-            dx = (x + 0.5 - cx) / rx
-            distance = (dx * dx + dy * dy) ** 0.5
-            if distance < 1:
-                falloff = (1 - distance) ** 2
-                pixels[x, y] = int(255 * strength * falloff)
-    return mask.resize(size, Image.LANCZOS)
 
 
 def main() -> None:
     base = Image.new("RGB", (W * S, H * S), BG)
 
     # Два мягких свечения: сверху слева и снизу справа.
-    glow_layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
-    for cx, cy, radius, strength in (
-        (180, -40, (760, 620), 0.22),
-        (1160, 660, (620, 480), 0.12),
-    ):
-        mask = glow_mask(base.size, (cx * S, cy * S), (radius[0] * S, radius[1] * S), strength)
-        glow_layer.paste(LIME + (255,), (0, 0), mask)
-    base = Image.alpha_composite(base.convert("RGBA"), glow_layer).convert("RGB")
+    base = add_glows(
+        base,
+        (
+            (180, -40, (760, 620), 0.22),
+            (1160, 660, (620, 480), 0.12),
+        ),
+    )
 
     layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)

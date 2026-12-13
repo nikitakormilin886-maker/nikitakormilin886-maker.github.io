@@ -19,10 +19,13 @@ dev-site/
 │  ├─ favicon.svg        иконка сайта
 │  ├─ og-cover.svg       исходник картинки для превью
 │  ├─ og-cover.png       превью 1200×630 для Telegram и соцсетей
-│  └─ promo-banner.png   рекламный баннер 1200×630 для постов и анонсов
+│  ├─ promo-banner.png   рекламный баннер 1200×630 для постов и анонсов
+│  └─ story-banner.png   вертикальный баннер 1080×1920 для сторис
 ├─ tools/
+│  ├─ brand.py           палитра, шрифты, свечение, иконки для баннеров
 │  ├─ make_og_cover.py   пересборка og-cover.png
-│  └─ make_promo_banner.py пересборка promo-banner.png
+│  ├─ make_promo_banner.py пересборка promo-banner.png
+│  └─ make_story_banner.py пересборка story-banner.png
 └─ README.md
 ```
 
@@ -35,6 +38,10 @@ dev-site/
 
 Рекламный баннер — `assets/promo-banner.png` (1200×630): четыре направления — сайты,
 боты, игры, веб-приложения. Пересборка: `python tools/make_promo_banner.py`.
+
+Баннер для сторис — `assets/story-banner.png` (1080×1920). Контент держится в
+безопасной зоне: сверху и снизу остаются поля под интерфейс Telegram.
+Пересборка: `python tools/make_story_banner.py`.
 
 ## Запуск локально
 
