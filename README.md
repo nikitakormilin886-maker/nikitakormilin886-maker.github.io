@@ -18,7 +18,11 @@ dev-site/
 │  ├─ app.js             меню, подсветка навигации, форма, копирование почты
 │  ├─ favicon.svg        иконка сайта
 │  ├─ og-cover.svg       исходник картинки для превью
-│  └─ og-cover.png       превью 1200×630 для Telegram и соцсетей
+│  ├─ og-cover.png       превью 1200×630 для Telegram и соцсетей
+│  └─ promo-banner.png   рекламный баннер 1200×630 для постов и анонсов
+├─ tools/
+│  ├─ make_og_cover.py   пересборка og-cover.png
+│  └─ make_promo_banner.py пересборка promo-banner.png
 └─ README.md
 ```
 
@@ -28,6 +32,9 @@ dev-site/
 Превью для мессенджеров — `assets/og-cover.png` (1200×630, PNG). Если правите
 композицию, обновите `og-cover.svg` и пересоберите PNG: `python tools/make_og_cover.py`
 (нужен Pillow).
+
+Рекламный баннер — `assets/promo-banner.png` (1200×630): четыре направления — сайты,
+боты, игры, веб-приложения. Пересборка: `python tools/make_promo_banner.py`.
 
 ## Запуск локально
 
