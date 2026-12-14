@@ -20,7 +20,6 @@ from brand import (
     BG,
     CARD_LINE,
     CARD_TEXT,
-    INK,
     LIME,
     MUTED,
     S,
@@ -57,19 +56,10 @@ def main() -> None:
     layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
 
-    # Кикер.
+    # Кикер — как на OG-обложке.
     draw.ellipse([px(80), px(95), px(88), px(103)], fill=LIME)
-    tracked(draw, (102, 106), "РАЗРАБОТКА ПОД КЛЮЧ", font("seguisb.ttf", 15),
-            MUTED + (255,), 3.2)
-
-    # CTA-кнопка справа сверху.
-    draw.rounded_rectangle(
-        [px(918), px(72), px(1120), px(118)],
-        radius=px(23),
-        fill=LIME,
-    )
-    draw.text((px(1019), px(100)), "Обсудить проект", font=font("seguisb.ttf", 16),
-              fill=INK + (255,), anchor="ms")
+    tracked(draw, (102, 106), "NIKITA.DEV", font("segoeui.ttf", 16),
+            MUTED + (255,), 3.4)
 
     # Заголовок.
     draw.text((px(78), px(196)), "Сайты, боты, игры,", font=font("segoeuib.ttf", 74),
@@ -82,7 +72,7 @@ def main() -> None:
     # Подзаголовок.
     draw.text(
         (px(80), px(406)),
-        "Делаем быстро: прототип, запуск под ключ и поддержка после сдачи.",
+        "Telegram · MAX · игры · Python",
         font=font("segoeui.ttf", 23),
         fill=MUTED + (255,),
         anchor="ls",
