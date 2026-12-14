@@ -72,14 +72,16 @@ def main() -> None:
               fill=INK + (255,), anchor="ms")
 
     # Заголовок.
-    draw.text((px(78), px(222)), "Сайты, боты, игры,", font=font("segoeuib.ttf", 74),
+    draw.text((px(78), px(196)), "Сайты, боты, игры,", font=font("segoeuib.ttf", 74),
               fill=WHITE + (255,), anchor="ls")
-    draw.text((px(78), px(310)), "десктоп и веб. Работают.", font=font("segoeuib.ttf", 74),
+    draw.text((px(78), px(280)), "десктоп и веб-приложения,", font=font("segoeuib.ttf", 74),
+              fill=WHITE + (255,), anchor="ls")
+    draw.text((px(78), px(364)), "которые работают.", font=font("segoeuib.ttf", 74),
               fill=LIME + (255,), anchor="ls")
 
     # Подзаголовок.
     draw.text(
-        (px(80), px(362)),
+        (px(80), px(406)),
         "Делаем быстро: прототип, запуск под ключ и поддержка после сдачи.",
         font=font("segoeui.ttf", 23),
         fill=MUTED + (255,),
@@ -94,7 +96,7 @@ def main() -> None:
         ("Веб-приложения", "кабинеты и API", icon_window),
         ("Десктоп", "программы для ПК", icon_desktop),
     ]
-    x0, y0, height, gap = 80, 404, 152, 16
+    x0, y0, height, gap = 80, 436, 130, 16
     width = (1040 - gap * (len(cards) - 1)) / len(cards)
     for index, (title, subtitle, icon) in enumerate(cards):
         x = x0 + index * (width + gap)
@@ -105,10 +107,10 @@ def main() -> None:
             outline=CARD_LINE + (28,),
             width=px(1),
         )
-        icon(draw, x + 20, y0 + 22, LIME + (255,), 1.8)
-        draw.text((px(x + 20), px(y0 + 92)), title, font=font("seguisb.ttf", 18),
+        icon(draw, x + 20, y0 + 18, LIME + (255,), 1.8)
+        draw.text((px(x + 20), px(y0 + 74)), title, font=font("seguisb.ttf", 18),
                   fill=WHITE + (255,), anchor="ls")
-        draw.text((px(x + 20), px(y0 + 120)), subtitle, font=font("segoeui.ttf", 13),
+        draw.text((px(x + 20), px(y0 + 100)), subtitle, font=font("segoeui.ttf", 13),
                   fill=CARD_TEXT + (200,), anchor="ls")
 
     # Подвал: только название компании.
