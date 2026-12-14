@@ -111,14 +111,15 @@ def main() -> None:
         draw.text((px(x + 20), px(y0 + 120)), subtitle, font=font("segoeui.ttf", 13),
                   fill=CARD_TEXT + (200,), anchor="ls")
 
-    # Подвал.
-    draw.text((px(80), px(602)), "Никита Кормилин", font=font("seguisb.ttf", 17),
-              fill=WHITE + (255,), anchor="ls")
-    name_width = draw.textlength("Никита Кормилин", font=font("seguisb.ttf", 17)) / S
-    draw.text((px(80 + name_width + 10), px(602)), "· @Nikitka21",
-              font=font("segoeui.ttf", 17), fill=MUTED + (255,), anchor="ls")
-    draw.text((px(1120), px(602)), "nikitakormilin886-maker.github.io",
-              font=font("segoeui.ttf", 16), fill=MUTED + (255,), anchor="rs")
+    # Подвал: только название компании.
+    brand = "NIL"
+    brand_font = font("seguisb.ttf", 22)
+    brand_tracking = 6
+    brand_width = (
+        sum(draw.textlength(char, font=brand_font) for char in brand) / S
+        + brand_tracking * (len(brand) - 1)
+    )
+    tracked(draw, ((W - brand_width) / 2, 602), brand, brand_font, WHITE + (255,), brand_tracking)
 
     image = Image.alpha_composite(base.convert("RGBA"), layer)
     image = image.resize((W, H), Image.LANCZOS).convert("RGB")
