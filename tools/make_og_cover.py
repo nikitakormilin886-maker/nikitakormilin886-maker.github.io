@@ -37,22 +37,6 @@ def font(name: str, size: float) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONTS / name), px(size))
 
 
-def tracked(
-    draw: ImageDraw.ImageDraw,
-    xy: tuple[float, float],
-    text: str,
-    fnt: ImageFont.FreeTypeFont,
-    fill: tuple[int, int, int, int],
-    tracking: float,
-) -> None:
-    """Текст с межбуквенным интервалом (аналог letter-spacing в SVG)."""
-    x, baseline = px(xy[0]), px(xy[1])
-    step = px(tracking)
-    for char in text:
-        draw.text((x, baseline), char, font=fnt, fill=fill, anchor="ls")
-        x += draw.textlength(char, font=fnt) + step
-
-
 def main() -> None:
     base = Image.new("RGB", (W * S, H * S), BG)
 
@@ -75,23 +59,16 @@ def main() -> None:
         width=px(1),
     )
 
-    # Кикер: точка + NIKITA.DEV.
-    draw.ellipse(
-        [px(116 - 5), px(120 - 5), px(116 + 5), px(120 + 5)],
-        fill=LIME,
-    )
-    tracked(draw, (136, 126), "NIKITA.DEV", font("segoeui.ttf", 18), MUTED + (255,), 3)
-
     # Заголовок.
-    draw.text((px(112), px(215)), "Сайты, боты, игры,", font=font("segoeuib.ttf", 72),
+    draw.text((px(112), px(190)), "Сайты, боты, игры,", font=font("segoeuib.ttf", 72),
               fill=WHITE + (255,), anchor="ls")
-    draw.text((px(112), px(297)), "десктоп и веб-приложения,", font=font("segoeuib.ttf", 72),
+    draw.text((px(112), px(272)), "десктоп и веб-приложения,", font=font("segoeuib.ttf", 72),
               fill=WHITE + (255,), anchor="ls")
-    draw.text((px(112), px(379)), "которые работают.", font=font("segoeuib.ttf", 72),
+    draw.text((px(112), px(354)), "которые работают.", font=font("segoeuib.ttf", 72),
               fill=LIME + (255,), anchor="ls")
 
     # Подзаголовок.
-    draw.text((px(112), px(422)), "Telegram · MAX · игры · Python",
+    draw.text((px(112), px(397)), "Telegram · MAX · игры · Python",
               font=font("segoeui.ttf", 26), fill=MUTED + (255,), anchor="ls")
 
     # Чипы услуг: ширина подстраивается под текст.
@@ -100,14 +77,14 @@ def main() -> None:
     for label in ("Сайты", "Боты", "Игры", "Веб-приложения", "Десктоп"):
         width = draw.textlength(label, font=chip_font) / S + 48
         draw.rounded_rectangle(
-            [px(x), px(456), px(x + width), px(456 + 42)],
+            [px(x), px(431), px(x + width), px(431 + 42)],
             radius=px(21),
             fill=(255, 255, 255, 13),
             outline=(255, 255, 255, 36),
             width=px(1),
         )
         draw.text(
-            (px(x + width / 2), px(483)),
+            (px(x + width / 2), px(458)),
             label,
             font=chip_font,
             fill=CHIP_TEXT + (255,),

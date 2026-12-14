@@ -138,8 +138,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-weight: 800;
   letter-spacing: 0;
 }
-.brand-text { font-size: 17px; }
-.brand-dot { color: var(--accent); }
 
 .nav {
   display: flex;
