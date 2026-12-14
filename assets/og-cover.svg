@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Никита Кормилин — сайты, боты, игры, десктоп и веб-приложения">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="NIL — сайты, боты, игры, десктоп и веб-приложения">
   <defs>
     <radialGradient id="glow" cx="50%" cy="0%" r="80%">
-      <stop offset="0%" stop-color="#A78BFA" stop-opacity=".22"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="1200" height="630" fill="#0A0B0D"/>
@@ -14,7 +14,7 @@
   <text x="112" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="72"
         font-weight="700" fill="#F3F3EF" letter-spacing="-3">десктоп и веб-приложения,</text>
   <text x="112" y="354" font-family="Segoe UI, Arial, sans-serif" font-size="72"
-        font-weight="700" fill="#A78BFA" letter-spacing="-3">которые работают.</text>
+        font-weight="700" fill="#8B5CF6" letter-spacing="-3">которые работают.</text>
 
   <text x="112" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="26"
         fill="#9BA0A7">Telegram · MAX · игры · Python</text>
@@ -33,7 +33,7 @@
   </g>
 
   <text x="112" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#F3F3EF">
-    Никита Кормилин
+    NIL
   </text>
   <text x="1088" y="545" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#737980">
     делаем быстро · запуск под ключ

@@ -19,7 +19,7 @@ S = 2  # рисуем в двойном размере и уменьшаем —
 
 BG = (10, 11, 13)
 WHITE = (243, 243, 239)
-LIME = (167, 139, 250)
+LIME = (139, 92, 246)
 MUTED = (155, 160, 167)
 CHIP_TEXT = (198, 202, 208)
 FOOTER = (115, 121, 128)
@@ -93,7 +93,7 @@ def main() -> None:
         x += width + 14
 
     # Подпись и слоган.
-    draw.text((px(112), px(545)), "Никита Кормилин", font=font("segoeui.ttf", 22),
+    draw.text((px(112), px(545)), "NIL", font=font("segoeui.ttf", 22),
               fill=WHITE + (255,), anchor="ls")
     draw.text((px(1088), px(545)), "делаем быстро · запуск под ключ",
               font=font("segoeui.ttf", 18), fill=FOOTER + (255,), anchor="rs")
