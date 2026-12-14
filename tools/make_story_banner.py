@@ -34,7 +34,6 @@ from brand import (
     px,
     text_width,
     tile,
-    tracked,
 )
 
 W, H = 1080, 1920
@@ -82,10 +81,6 @@ def main() -> None:
         outline=CARD_LINE + (26,),
         width=px(1),
     )
-
-    # Бренд.
-    draw.ellipse([px(124), px(316), px(138), px(330)], fill=LIME)
-    tracked(draw, (156, 330), "NIKITA.DEV", font("seguisb.ttf", 22), MUTED + (255,), 3.8)
 
     # Заголовок: три строки, последняя — акцентная.
     lines = ["Сайты, боты,", "игры, десктоп", "и веб-приложения"]
