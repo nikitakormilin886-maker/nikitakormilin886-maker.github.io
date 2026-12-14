@@ -56,22 +56,17 @@ def main() -> None:
     layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
 
-    # Кикер — как на OG-обложке.
-    draw.ellipse([px(80), px(95), px(88), px(103)], fill=LIME)
-    tracked(draw, (102, 106), "NIKITA.DEV", font("segoeui.ttf", 16),
-            MUTED + (255,), 3.4)
-
     # Заголовок.
-    draw.text((px(78), px(196)), "Сайты, боты, игры,", font=font("segoeuib.ttf", 74),
+    draw.text((px(78), px(166)), "Сайты, боты, игры,", font=font("segoeuib.ttf", 74),
               fill=WHITE + (255,), anchor="ls")
-    draw.text((px(78), px(280)), "десктоп и веб-приложения,", font=font("segoeuib.ttf", 74),
+    draw.text((px(78), px(250)), "десктоп и веб-приложения,", font=font("segoeuib.ttf", 74),
               fill=WHITE + (255,), anchor="ls")
-    draw.text((px(78), px(364)), "которые работают.", font=font("segoeuib.ttf", 74),
+    draw.text((px(78), px(334)), "которые работают.", font=font("segoeuib.ttf", 74),
               fill=LIME + (255,), anchor="ls")
 
     # Подзаголовок.
     draw.text(
-        (px(80), px(406)),
+        (px(80), px(376)),
         "Telegram · MAX · игры · Python",
         font=font("segoeui.ttf", 23),
         fill=MUTED + (255,),
@@ -86,7 +81,7 @@ def main() -> None:
         ("Веб-приложения", "кабинеты и API", icon_window),
         ("Десктоп", "программы для ПК", icon_desktop),
     ]
-    x0, y0, height, gap = 80, 436, 130, 16
+    x0, y0, height, gap = 80, 406, 130, 16
     width = (1040 - gap * (len(cards) - 1)) / len(cards)
     for index, (title, subtitle, icon) in enumerate(cards):
         x = x0 + index * (width + gap)
