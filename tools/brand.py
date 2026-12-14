@@ -179,6 +179,17 @@ def icon_window(d: ImageDraw.ImageDraw, x: float, y: float, color, stroke: float
     d.line([sx(6.5), sy(21.5), sx(21), sy(21.5)], fill=color, width=w)
 
 
+def icon_desktop(d: ImageDraw.ImageDraw, x: float, y: float, color, stroke: float = 1.8,
+                 size: float = 28) -> None:
+    sx, sy, k = _scaled(x, y, size)
+    w = px(stroke * k)
+    d.rounded_rectangle([sx(1), sy(3), sx(27), sy(20)], radius=px(3.5 * k), outline=color, width=w)
+    d.line([sx(5.5), sy(10), sx(13), sy(10)], fill=color, width=w)
+    d.line([sx(5.5), sy(14), sx(17), sy(14)], fill=color, width=w)
+    d.line([sx(14), sy(20), sx(14), sy(24.5)], fill=color, width=w)
+    d.line([sx(9), sy(25.5), sx(19), sy(25.5)], fill=color, width=w)
+
+
 def tile(
     d: ImageDraw.ImageDraw,
     x: float,

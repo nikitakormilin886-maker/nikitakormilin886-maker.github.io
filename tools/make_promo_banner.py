@@ -28,6 +28,7 @@ from brand import (
     add_glows,
     font,
     icon_bot,
+    icon_desktop,
     icon_gamepad,
     icon_globe,
     icon_window,
@@ -71,9 +72,9 @@ def main() -> None:
               fill=INK + (255,), anchor="ms")
 
     # Заголовок.
-    draw.text((px(78), px(222)), "Сайты, боты, игры", font=font("segoeuib.ttf", 74),
+    draw.text((px(78), px(222)), "Сайты, боты, игры,", font=font("segoeuib.ttf", 74),
               fill=WHITE + (255,), anchor="ls")
-    draw.text((px(78), px(310)), "и веб-приложения", font=font("segoeuib.ttf", 74),
+    draw.text((px(78), px(310)), "десктоп и веб. Работают.", font=font("segoeuib.ttf", 74),
               fill=LIME + (255,), anchor="ls")
 
     # Подзаголовок.
@@ -91,8 +92,10 @@ def main() -> None:
         ("Боты", "Telegram и MAX", icon_bot),
         ("Игры", "браузерные и 2D", icon_gamepad),
         ("Веб-приложения", "кабинеты и API", icon_window),
+        ("Десктоп", "программы для ПК", icon_desktop),
     ]
-    x0, y0, width, height, gap = 80, 404, 245, 152, 20
+    x0, y0, height, gap = 80, 404, 152, 16
+    width = (1040 - gap * (len(cards) - 1)) / len(cards)
     for index, (title, subtitle, icon) in enumerate(cards):
         x = x0 + index * (width + gap)
         draw.rounded_rectangle(
@@ -102,10 +105,10 @@ def main() -> None:
             outline=CARD_LINE + (28,),
             width=px(1),
         )
-        icon(draw, x + 22, y0 + 22, LIME + (255,), 1.8)
-        draw.text((px(x + 22), px(y0 + 92)), title, font=font("seguisb.ttf", 21),
+        icon(draw, x + 20, y0 + 22, LIME + (255,), 1.8)
+        draw.text((px(x + 20), px(y0 + 92)), title, font=font("seguisb.ttf", 18),
                   fill=WHITE + (255,), anchor="ls")
-        draw.text((px(x + 22), px(y0 + 120)), subtitle, font=font("segoeui.ttf", 14),
+        draw.text((px(x + 20), px(y0 + 120)), subtitle, font=font("segoeui.ttf", 13),
                   fill=CARD_TEXT + (200,), anchor="ls")
 
     # Подвал.

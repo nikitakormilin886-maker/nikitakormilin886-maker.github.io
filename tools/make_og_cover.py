@@ -83,9 +83,9 @@ def main() -> None:
     tracked(draw, (136, 126), "NIKITA.DEV", font("segoeui.ttf", 18), MUTED + (255,), 3)
 
     # Заголовок.
-    draw.text((px(112), px(255)), "Сайты, боты и игры,", font=font("segoeuib.ttf", 76),
+    draw.text((px(112), px(255)), "Сайты, боты, игры,", font=font("segoeuib.ttf", 76),
               fill=WHITE + (255,), anchor="ls")
-    draw.text((px(112), px(340)), "которые работают.", font=font("segoeuib.ttf", 76),
+    draw.text((px(112), px(340)), "десктоп и веб. Работают.", font=font("segoeuib.ttf", 76),
               fill=LIME + (255,), anchor="ls")
 
     # Подзаголовок.
@@ -95,7 +95,7 @@ def main() -> None:
     # Чипы услуг: ширина подстраивается под текст.
     chip_font = font("segoeui.ttf", 17)
     x = 112
-    for label in ("Сайты", "Боты", "Игры", "Веб-приложения"):
+    for label in ("Сайты", "Боты", "Игры", "Веб-приложения", "Десктоп"):
         width = draw.textlength(label, font=chip_font) / S + 48
         draw.rounded_rectangle(
             [px(x), px(452), px(x + width), px(452 + 42)],

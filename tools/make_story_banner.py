@@ -27,6 +27,7 @@ from brand import (
     add_glows,
     font,
     icon_bot,
+    icon_desktop,
     icon_gamepad,
     icon_globe,
     icon_window,
@@ -87,7 +88,7 @@ def main() -> None:
     tracked(draw, (156, 330), "NIKITA.DEV", font("seguisb.ttf", 22), MUTED + (255,), 3.8)
 
     # Заголовок: три строки, последняя — акцентная.
-    lines = ["Сайты, боты,", "игры и", "веб-приложения"]
+    lines = ["Сайты, боты,", "игры, десктоп", "и веб-приложения"]
     hfont = headline_font(draw, lines)
     baselines = (500, 606, 712)
     for index, line in enumerate(lines):
@@ -102,8 +103,8 @@ def main() -> None:
     # Иконки направлений.
     side = 108
     gap = 24
-    start = (W - (side * 4 + gap * 3)) / 2
-    icons = (icon_globe, icon_bot, icon_gamepad, icon_window)
+    icons = (icon_globe, icon_bot, icon_gamepad, icon_window, icon_desktop)
+    start = (W - (side * len(icons) + gap * (len(icons) - 1))) / 2
     for index, icon in enumerate(icons):
         x = start + index * (side + gap)
         tile(draw, x, 850, side, radius=26)
