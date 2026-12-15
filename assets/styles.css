@@ -401,7 +401,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------------------------------------------- cards */
 
 .cards { display: grid; gap: 18px; }
-.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.cards-2 { grid-template-columns: repeat(2, 1fr); }
 
 .card {
   position: relative;
@@ -1172,7 +1172,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 1080px) {
   .hero { padding-top: 64px; }
-  .cards-3 { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .stack-grid, .faq-grid { grid-template-columns: 1fr; gap: 40px; }
   .price-grid { grid-template-columns: 1fr; max-width: 560px; }
@@ -1219,7 +1218,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   h1 { font-size: 36px; }
-  .cards-3 { grid-template-columns: 1fr; }
+  .cards-2 { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .card-wide { padding: 26px 22px 28px; }
   .card-wide .ticks { padding: 18px 18px; }
