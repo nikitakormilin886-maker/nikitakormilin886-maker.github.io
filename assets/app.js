@@ -3,6 +3,34 @@
 (() => {
   "use strict";
 
+  /* ------------------------------------------------ всегда с начала страницы */
+  // Браузер по умолчанию восстанавливает позицию скролла при перезагрузке
+  // и возврате назад, а при адресе с #якорем прыгает к секции. Отключаем
+  // восстановление и сами ставим страницу на верх при каждом открытии.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+  const startAtTop = () => {
+    try {
+      // убираем якорь из адреса, чтобы браузер не прокручивал к секции
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    } catch {
+      // file:// не даёт менять историю — достаточно прокрутки вверх
+    }
+    toTop();
+    // прыжок к якорю браузер делает после load — гасим его повторной прокруткой
+    requestAnimationFrame(toTop);
+    setTimeout(toTop, 60);
+    setTimeout(toTop, 240);
+  };
+
+  startAtTop();
+  window.addEventListener("load", startAtTop);
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) startAtTop(); // возврат из bfcache (кнопка «назад»)
+  });
+
   /* ------------------------------------------------ мобильное меню */
   const burger = document.getElementById("burger");
   const nav = document.getElementById("nav");
