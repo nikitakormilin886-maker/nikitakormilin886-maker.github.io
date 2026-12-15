@@ -66,7 +66,7 @@
   /* ------------------------------------------------ появление блоков */
   const revealTargets = [
     ...document.querySelectorAll(
-      ".section-head, .card, .stack-group, .stack-note, .price, .faq-item"
+      ".section-head, .card, .stack-group, .stack-note, .price"
     ),
   ];
 
