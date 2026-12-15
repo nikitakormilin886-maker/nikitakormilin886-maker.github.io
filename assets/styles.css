@@ -731,31 +731,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   gap: 64px;
   align-items: start;
 }
-.faq-aside {
-  margin-top: 28px;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--glass);
-  backdrop-filter: blur(8px);
-}
-.faq-aside-label {
-  display: block;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-}
-.faq-aside strong {
-  display: block;
-  margin-top: 6px;
-  font-size: 24px;
-  letter-spacing: -.03em;
-  color: var(--accent);
-  text-shadow: 0 0 20px rgba(34, 211, 238, .4);
-}
-.faq-aside p { margin-top: 4px; font-size: 12.5px; color: var(--muted-2); }
 .faq-list { display: grid; gap: 10px; }
 
 .faq-item {
