@@ -31,6 +31,18 @@
     if (e.persisted) startAtTop(); // возврат из bfcache (кнопка «назад»)
   });
 
+  /* ------------------------------------------------ логотип → наверх */
+  // Якорь #top указывает на липкую шапку, и браузер прокручивает к ней
+  // некорректно. Поэтому клик по логотипу ведём наверх сами.
+  const brand = document.querySelector(".brand");
+  if (brand) {
+    brand.addEventListener("click", (e) => {
+      e.preventDefault();
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, left: 0, behavior: reduce ? "instant" : "smooth" });
+    });
+  }
+
   /* ------------------------------------------------ мобильное меню */
   const burger = document.getElementById("burger");
   const nav = document.getElementById("nav");
