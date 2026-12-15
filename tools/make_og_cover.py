@@ -17,12 +17,12 @@ from PIL import Image, ImageDraw, ImageFont
 W, H = 1200, 630
 S = 2  # рисуем в двойном размере и уменьшаем — так текст и скругления гладкие
 
-BG = (10, 11, 13)
-WHITE = (243, 243, 239)
-LIME = (139, 92, 246)
-MUTED = (155, 160, 167)
-CHIP_TEXT = (198, 202, 208)
-FOOTER = (115, 121, 128)
+BG = (5, 7, 14)
+WHITE = (233, 243, 255)
+LIME = (34, 211, 238)
+MUTED = (147, 167, 196)
+CHIP_TEXT = (195, 212, 234)
+FOOTER = (100, 120, 154)
 
 FONTS = Path("C:/Windows/Fonts")
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,13 +40,31 @@ def font(name: str, size: float) -> ImageFont.FreeTypeFont:
 def main() -> None:
     base = Image.new("RGB", (W * S, H * S), BG)
 
-    # Мягкое лаймовое свечение сверху: радиальный градиент с центром над верхней кромкой.
+    # Мягкое циановое свечение сверху: радиальный градиент с центром над верхней кромкой.
     radius = 900 * S
     glow = Image.radial_gradient("L").resize((radius * 2, radius * 2), Image.LANCZOS)
     glow = glow.point(lambda v: int((255 - v) * 0.22))
     mask = Image.new("L", base.size, 0)
     mask.paste(glow, (W * S // 2 - radius, -radius))
     base.paste(Image.new("RGB", base.size, LIME), (0, 0), mask)
+
+    # Фиолетовое свечение справа — второй неон темы.
+    radius2 = 700 * S
+    glow2 = Image.radial_gradient("L").resize((radius2 * 2, radius2 * 2), Image.LANCZOS)
+    glow2 = glow2.point(lambda v: int((255 - v) * 0.18))
+    mask2 = Image.new("L", base.size, 0)
+    mask2.paste(glow2, (W * S - radius2, -radius2 // 2))
+    base.paste(Image.new("RGB", base.size, (168, 85, 247)), (0, 0), mask2)
+
+    # Тонкая сетка, как на сайте.
+    grid = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grid)
+    step = px(56)
+    for x in range(0, W * S, step):
+        gd.line([(x, 0), (x, H * S)], fill=(125, 200, 255, 14), width=px(1))
+    for y in range(0, H * S, step):
+        gd.line([(0, y), (W * S, y)], fill=(125, 200, 255, 14), width=px(1))
+    base = Image.alpha_composite(base.convert("RGBA"), grid).convert("RGB")
 
     layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)

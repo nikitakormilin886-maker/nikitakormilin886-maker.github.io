@@ -23,8 +23,10 @@ from brand import (
     LIME,
     MUTED,
     S,
+    VIOLET,
     WHITE,
     add_glows,
+    add_grid,
     font,
     icon_bot,
     icon_desktop,
@@ -38,8 +40,8 @@ from brand import (
 
 W, H = 1080, 1920
 
-FOOTER = (115, 121, 128)
-LABEL = (138, 143, 150)
+FOOTER = (100, 120, 154)
+LABEL = (124, 143, 173)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "story-banner.png"
@@ -63,13 +65,9 @@ def headline_font(draw: ImageDraw.ImageDraw, lines: list[str], size: float = 96)
 def main() -> None:
     base = Image.new("RGB", (W * S, H * S), BG)
 
-    base = add_glows(
-        base,
-        (
-            (250, 40, (780, 700), 0.20),
-            (980, 1850, (560, 520), 0.10),
-        ),
-    )
+    base = add_glows(base, ((250, 40, (780, 700), 0.20),))
+    base = add_glows(base, ((980, 1850, (560, 520), 0.12),), color=VIOLET)
+    base = add_grid(base)
 
     layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)

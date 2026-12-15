@@ -15,13 +15,14 @@ from PIL import Image, ImageDraw, ImageFont
 
 S = 2  # коэффициент отрисовки
 
-BG = (10, 11, 13)
-WHITE = (243, 243, 239)
-LIME = (139, 92, 246)
-MUTED = (155, 160, 167)
-CARD_TEXT = (198, 202, 208)
+BG = (5, 7, 14)
+WHITE = (233, 243, 255)
+LIME = (34, 211, 238)
+VIOLET = (168, 85, 247)
+MUTED = (147, 167, 196)
+CARD_TEXT = (195, 212, 234)
 CARD_LINE = (255, 255, 255)
-INK = (23, 16, 40)
+INK = (3, 18, 26)
 
 FONTS = Path("C:/Windows/Fonts")
 
@@ -117,6 +118,24 @@ def add_glows(
             strength,
         )
         layer.paste(color + (255,), (0, 0), mask)
+    return Image.alpha_composite(base.convert("RGBA"), layer).convert("RGB")
+
+
+def add_grid(
+    base: Image.Image,
+    step: float = 56,
+    alpha: int = 14,
+    color: tuple[int, int, int] = (125, 200, 255),
+) -> Image.Image:
+    """Тонкая неоновая сетка поверх фона — как на сайте."""
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    gap = px(step)
+    w, h = base.size
+    for x in range(0, w, gap):
+        d.line([(x, 0), (x, h)], fill=color + (alpha,), width=px(1))
+    for y in range(0, h, gap):
+        d.line([(0, y), (w, y)], fill=color + (alpha,), width=px(1))
     return Image.alpha_composite(base.convert("RGBA"), layer).convert("RGB")
 
 

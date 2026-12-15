@@ -23,8 +23,10 @@ from brand import (
     LIME,
     MUTED,
     S,
+    VIOLET,
     WHITE,
     add_glows,
+    add_grid,
     font,
     icon_bot,
     icon_desktop,
@@ -44,14 +46,10 @@ OUT = ROOT / "assets" / "promo-banner.png"
 def main() -> None:
     base = Image.new("RGB", (W * S, H * S), BG)
 
-    # Два мягких свечения: сверху слева и снизу справа.
-    base = add_glows(
-        base,
-        (
-            (180, -40, (760, 620), 0.22),
-            (1160, 660, (620, 480), 0.12),
-        ),
-    )
+    # Два мягких свечения: циан сверху слева и фиолет снизу справа.
+    base = add_glows(base, ((180, -40, (760, 620), 0.22),))
+    base = add_glows(base, ((1160, 660, (620, 480), 0.14),), color=VIOLET)
+    base = add_grid(base)
 
     layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
