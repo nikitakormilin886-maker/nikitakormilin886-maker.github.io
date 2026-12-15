@@ -879,6 +879,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .stack-group li:last-child { border-bottom: 0; }
 
+/* Последняя группа занимает всю строку: пункты идут в несколько колонок. */
+.stack-group-wide { grid-column: 1 / -1; }
+.stack-group-wide ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 0 28px;
+}
+
 /* ---------------------------------------------- pricing */
 
 .price-grid {
