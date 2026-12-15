@@ -55,7 +55,6 @@
 
     <nav class="nav" id="nav" aria-label="Основная навигация">
       <a href="#services">Услуги</a>
-      <a href="#cases">Кейсы</a>
       <a href="#process">Процесс</a>
       <a href="#stack">Стек</a>
       <a href="#pricing">Цены</a>
@@ -194,109 +193,6 @@
           </ul>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= CASES ================= -->
-  <section class="section section-alt" id="cases">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Кейсы</p>
-        <h2>Как это выглядит на практике</h2>
-        <p class="section-sub">Два проекта, которые реально работают: сервис импорта прайсов и мини-приложение для заказов. Показываем цифры и решения, а не только картинки.</p>
-      </div>
-
-      <div class="case-list">
-        <article class="case">
-          <div class="case-media case-media-1" aria-hidden="true">
-            <div class="mock-window">
-              <div class="mock-bar"><span></span><span></span><span></span></div>
-              <div class="mock-body">
-                <div class="mock-row"><b>Импорт прайса</b><span class="mock-pill ok">успешно</span></div>
-                <div class="mock-line w80"></div>
-                <div class="mock-line w60"></div>
-                <div class="mock-table">
-                  <div><span>Артикул</span><span>Цена</span><span>Δ</span></div>
-                  <div><span>ACC-001</span><span>12 400 ₽</span><span class="up">+7.7%</span></div>
-                  <div><span>ACC-002</span><span>8 900 ₽</span><span class="down">−3.2%</span></div>
-                  <div><span>ACC-003</span><span>15 200 ₽</span><span class="up">+1.4%</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="case-body">
-            <div class="case-top">
-              <span class="tag">Python · FastAPI · PostgreSQL</span>
-              <span class="tag tag-soft">рабочий проект</span>
-            </div>
-            <h3>«Прайс-хаб» — импорт прайсов поставщиков</h3>
-            <p>Сервис, который принимает прайсы в CSV и XLSX, сам определяет кодировку, находит ошибки в строках и обновляет каталог без дублей. Повторный импорт не создаёт копий, а показывает, что изменилось: цена, наличие, пропавшие позиции.</p>
-            <ul class="case-facts">
-              <li><b>47</b> автотестов, включая повторный импорт</li>
-              <li><b>0</b> дублей при загрузке одного файла дважды</li>
-              <li>Отчёт в XLSX с процентом изменения цены</li>
-              <li>Запуск одной командой, Docker + SQLite/PostgreSQL</li>
-            </ul>
-            <div class="case-links">
-              <a href="#contact">Запросить демо <span aria-hidden="true">→</span></a>
-              <a href="#contact">Разбор кода на созвоне</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="case case-reverse">
-          <div class="case-media case-media-2" aria-hidden="true">
-            <div class="phone">
-              <div class="phone-screen">
-                <div class="phone-top">
-                  <span class="phone-app">Заказы</span>
-                  <span class="phone-badge">админ</span>
-                </div>
-                <div class="phone-body">
-                  <div class="order-card">
-                    <div class="order-head"><span>№ 1042</span><span class="order-status status-new">новая</span></div>
-                    <div class="order-title">Курсовая по веб-приложениям</div>
-                    <div class="order-meta">FastAPI · 12 дней · 6 500 ₽</div>
-                  </div>
-                  <div class="order-card">
-                    <div class="order-head"><span>№ 1041</span><span class="order-status status-work">в работе</span></div>
-                    <div class="order-title">Практика: база данных</div>
-                    <div class="order-meta">SQL · 5 дней · 2 400 ₽</div>
-                    <div class="order-bar"><i></i></div>
-                  </div>
-                </div>
-                <div class="phone-tabs"><span>Заявки</span><span>Чат</span><span>Чек</span></div>
-              </div>
-            </div>
-            <div class="phone-float">
-              <span class="phone-float-label">Уведомление</span>
-              <strong>Статус обновлён</strong>
-              <span class="phone-float-sub">клиенту — в Telegram и MAX</span>
-            </div>
-          </div>
-          <div class="case-body">
-            <div class="case-top">
-              <span class="tag">Python · FastAPI · SQLite</span>
-              <span class="tag tag-soft">рабочий проект</span>
-            </div>
-            <h3>Мини-приложение заказов для Telegram и MAX</h3>
-            <p>Клиент заполняет анкету прямо в боте: тип работы, предмет, тема, срок и бюджет.
-               Дальше — статусы, чат с менеджером, предоплата и PDF-чек в одном окне.
-               Админ меняет статус в один тап, клиенту сразу приходит уведомление.</p>
-            <ul class="case-facts">
-              <li><b>Один</b> бэкенд обслуживает Telegram и MAX</li>
-              <li>Анкета, чат, файлы и статусы — в одном окне</li>
-              <li>PDF-чек с кириллицей без внешних библиотек</li>
-              <li>Подпись initData проверяется через HMAC-SHA256</li>
-            </ul>
-            <div class="case-links">
-              <a href="#contact">Заказать такого бота <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <p class="cases-note">Есть ещё несколько учебных и внутренних проектов — покажем на созвоне, если попросите.</p>
     </div>
   </section>
 
@@ -559,7 +455,6 @@
     </div>
     <nav class="footer-nav" aria-label="Навигация в подвале">
       <a href="#services">Услуги</a>
-      <a href="#cases">Кейсы</a>
       <a href="#pricing">Цены</a>
       <a href="#contact">Контакты</a>
     </nav>
