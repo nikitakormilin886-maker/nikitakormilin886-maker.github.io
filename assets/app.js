@@ -1,6 +1,5 @@
 /* NIL — сайт-портфолио.
-   Без зависимостей: меню, подсветка навигации, анимации появления,
-   копирование почты и отправка формы через mailto. */
+   Без зависимостей: меню, подсветка навигации, анимации появления, год в подвале. */
 (() => {
   "use strict";
 
@@ -88,78 +87,6 @@
     revealTargets.forEach((el) => {
       el.classList.add("reveal");
       io.observe(el);
-    });
-  }
-
-  /* ------------------------------------------------ копирование почты */
-  const copyBtn = document.getElementById("copy-mail");
-  const mailLink = document.getElementById("mail-link");
-
-  if (copyBtn && mailLink) {
-    copyBtn.addEventListener("click", async () => {
-      const email = (mailLink.textContent || "").trim();
-      const old = copyBtn.textContent;
-      try {
-        await navigator.clipboard.writeText(email);
-        copyBtn.textContent = "скопировано";
-      } catch {
-        // старые браузеры и file:// без прав на clipboard
-        const tmp = document.createElement("textarea");
-        tmp.value = email;
-        tmp.style.position = "fixed";
-        tmp.style.opacity = "0";
-        document.body.appendChild(tmp);
-        tmp.select();
-        try {
-          document.execCommand("copy");
-          copyBtn.textContent = "скопировано";
-        } catch {
-          copyBtn.textContent = "не вышло";
-        }
-        tmp.remove();
-      }
-      setTimeout(() => (copyBtn.textContent = old), 1800);
-    });
-  }
-
-  /* ------------------------------------------------ форма → письмо */
-  const form = document.getElementById("contact-form");
-  const status = document.getElementById("form-status");
-
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const name = form.elements.name.value.trim();
-      const contact = form.elements.contact.value.trim();
-      const topic = form.elements.topic.value;
-      const message = form.elements.message.value.trim();
-
-      if (!name || !contact) {
-        if (status) status.textContent = "Заполните имя и контакт — иначе не смогу ответить.";
-        (name ? form.elements.contact : form.elements.name).focus();
-        return;
-      }
-
-      const to = (mailLink?.textContent || "nickitakormilin@yandex.ru").trim();
-      const subject = `Заявка с сайта: ${topic}`;
-      const body = [
-        `Имя: ${name}`,
-        `Контакт: ${contact}`,
-        `Задача: ${topic}`,
-        "",
-        message || "(описание не заполнено)",
-        "",
-        "— отправлено с сайта-портфолио",
-      ].join("\n");
-
-      window.location.href =
-        `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-      if (status) {
-        status.textContent =
-          "Открываю почтовый клиент. Если ничего не произошло — напишите в Telegram.";
-      }
     });
   }
 
