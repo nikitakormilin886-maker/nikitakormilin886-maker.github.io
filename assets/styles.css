@@ -489,51 +489,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 
-/* ---------------------------------------------- steps */
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  counter-reset: step;
-}
-.step {
-  position: relative;
-  padding: 26px 24px 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, .02);
-}
-.step-num {
-  display: block;
-  margin-bottom: 34px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted-2);
-  letter-spacing: .1em;
-}
-.step::before {
-  content: "";
-  position: absolute;
-  top: 52px;
-  left: 24px;
-  width: 34px;
-  height: 2px;
-  background: var(--accent);
-  opacity: .75;
-}
-.step h3 { font-size: 18px; margin-bottom: 10px; }
-.step p { font-size: 14px; color: var(--muted); }
-.step-time {
-  display: inline-block;
-  margin-top: 16px;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, .05);
-  font-size: 11px;
-  color: #b9bec5;
-}
-
 /* ---------------------------------------------- stack */
 
 .stack-grid {
@@ -856,7 +811,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 1080px) {
   .hero { padding-top: 64px; }
-  .steps { grid-template-columns: repeat(2, 1fr); }
   .stack-grid, .faq-grid { grid-template-columns: 1fr; gap: 40px; }
   .price-grid { grid-template-columns: 1fr; max-width: 560px; }
 }
@@ -890,7 +844,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   body { font-size: 16px; }
   h1 { font-size: 36px; }
   .cards-2 { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; }
   .stack-groups { grid-template-columns: repeat(2, 1fr); }
   .hero-stats { gap: 20px; }
   .hero-stats div { min-width: calc(50% - 10px); }
