@@ -545,12 +545,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------------------------------------------- pricing */
 
-.price-grid {
+/* Одна карточка на все услуги: слева цена и CTA, справа перечень. */
+.price.price-single {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 34px 56px;
+  align-items: center;
+  padding: 40px 44px;
 }
+.price-single .price-main h3 { font-size: 22px; }
+.price-single .price-value { font-size: clamp(40px, 5vw, 58px); }
+.price-single .price-main .btn { margin-top: 28px; }
 .price {
   position: relative;
   display: flex;
@@ -594,6 +599,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .price .ticks { margin-bottom: 26px; }
 .price .btn { margin-top: auto; }
+
+.price .price-services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 24px;
+  margin: 0;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .02);
+}
 .price-note {
   max-width: 780px;
   margin: 32px auto 0;
@@ -812,7 +828,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 1080px) {
   .hero { padding-top: 64px; }
   .stack-grid, .faq-grid { grid-template-columns: 1fr; gap: 40px; }
-  .price-grid { grid-template-columns: 1fr; max-width: 560px; }
 }
 
 @media (max-width: 860px) {
@@ -836,6 +851,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .burger { display: block; }
   .header-actions .btn { display: none; }
   .contact-grid { grid-template-columns: 1fr; padding: 36px 28px; gap: 36px; }
+  .price.price-single { grid-template-columns: 1fr; gap: 28px; }
   .section { padding: 84px 0; }
   .wrap { width: calc(100% - 36px); }
 }
@@ -844,6 +860,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   body { font-size: 16px; }
   h1 { font-size: 36px; }
   .cards-2 { grid-template-columns: 1fr; }
+  .price.price-single { padding: 30px 24px; }
+  .price .price-services { grid-template-columns: 1fr; padding: 20px 20px; }
   .stack-groups { grid-template-columns: repeat(2, 1fr); }
   .hero-stats { gap: 20px; }
   .hero-stats div { min-width: calc(50% - 10px); }
