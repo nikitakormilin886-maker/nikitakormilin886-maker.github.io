@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NIL — личный кабинет</title>
+<style>
+  :root {
+    --bg: #05070e; --card: #0b1120; --line: rgba(34,211,238,.16);
+    --text: #e6edf7; --muted: #8b96ad; --accent: #22d3ee;
+    --grad: linear-gradient(90deg,#22d3ee,#7c6cff,#a855f7);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 16px 14px 40px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 {
+    font-size: 22px; letter-spacing: .04em;
+    background: var(--grad); -webkit-background-clip: text;
+    background-clip: text; color: transparent; display: inline-block;
+  }
+  .sub { color: var(--muted); font-size: 13px; margin: 4px 0 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .lid { font-weight: 700; color: var(--accent); }
+  .badge {
+    font-size: 12px; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+  }
+  .badge.hot { color: #fbbf24; border-color: rgba(251,191,36,.4); }
+  .badge.ok { color: #34d399; border-color: rgba(52,211,153,.4); }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .pay {
+    display: inline-block; margin-top: 10px; padding: 9px 16px;
+    border-radius: 10px; background: var(--grad); color: #04060d;
+    font-weight: 700; text-decoration: none; font-size: 14px;
+  }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+  .msg { margin-top: 8px; font-size: 13px; padding: 8px 10px;
+    border-radius: 10px; background: rgba(255,255,255,.03); }
+  .msg .who { color: var(--accent); font-weight: 600; font-size: 12px; }
+  .msg.team .who { color: #a855f7; }
+  .msg .at { color: var(--muted); font-size: 11px; margin-left: 6px; }
+  .reply { display: flex; gap: 8px; margin-top: 10px; }
+  .reply input {
+    flex: 1; background: rgba(255,255,255,.04); border: 1px solid var(--line);
+    border-radius: 10px; color: var(--text); padding: 9px 12px; font-size: 14px;
+  }
+  .reply button, .copy {
+    border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer;
+    background: var(--grad); color: #04060d; font-weight: 700; font-size: 13px;
+  }
+  .ref-link {
+    word-break: break-all; font-size: 13px; color: var(--accent); margin: 8px 0;
+  }
+  .stars { color: #fbbf24; letter-spacing: 2px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .err { color: #f87171; }
+  .center { text-align: center; padding: 48px 16px; color: var(--muted); }
+  .sla { border-left: 3px solid var(--accent); padding-left: 12px;
+    color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>NIL · Личный кабинет</h1>
+  <div class="sub" id="sub">Загрузка…</div>
+  <div id="content"><div class="center">Загружаем ваши заявки…</div></div>
+</div>
+<script>
+(function () {
+  var hp = new URLSearchParams(location.hash.slice(1));
+  var qs = new URLSearchParams(location.search);
+  var platform = null, initData = null, startParam = null;
+  if (hp.has('tgWebAppData')) {
+    platform = 'telegram';
+    initData = hp.get('tgWebAppData');
+    startParam = hp.get('tgWebAppStartParam');
+  } else if (hp.has('WebAppData')) {
+    platform = 'max';
+    initData = hp.get('WebAppData');
+    startParam = hp.get('WebAppStartParam') || qs.get('WebAppStartParam');
+  }
+  if (!startParam && initData) {
+    startParam = new URLSearchParams(initData).get('start_param');
+  }
+  var apiBase = qs.get('api') || location.origin;
+  if (!qs.get('api') && startParam) {
+    try {
+      var s = String(startParam).replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      var decoded = decodeURIComponent(escape(atob(s)));
+      if (/^https:\/\//.test(decoded)) apiBase = decoded.replace(/\/+$/, '');
+    } catch (e) {}
+  }
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function api(path, body) {
+    return fetch(apiBase + path, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); });
+  }
+  function badgeClass(status) {
+    if (/выполнена|оплачена/.test(status)) return 'badge ok';
+    if (/ждём|ожидает/.test(status)) return 'badge hot';
+    return 'badge';
+  }
+  function stars(n) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) out += i <= n ? '★' : '☆';
+    return '<span class="stars">' + out + '</span>';
+  }
+  function leadCard(lead) {
+    var html = '<div class="card" id="lead-' + esc(lead.id) + '">';
+    html += '<div class="row"><span class="lid">#' + esc(lead.id) + ' · ' +
+      esc(lead.service) + '</span><span class="' + badgeClass(lead.status) + '">' +
+      esc(lead.status) + '</span></div>';
+    html += '<div class="meta">Создана: ' + esc(lead.created) + '</div>';
+    if (lead.due) html += '<div class="meta">Срок сдачи: ' + esc(lead.due) +
+      (lead.due_phrase ? ' · ' + esc(lead.due_phrase) : '') + '</div>';
+    if (lead.repeat_client) html += '<div class="meta">🔁 Повторный клиент' +
+      (lead.discount_percent ? ' · скидка ' + lead.discount_percent + '%' : '') + '</div>';
+    else if (lead.discount_percent) html += '<div class="meta">Скидка по заявке: ' +
+      lead.discount_percent + '%</div>';
+    if (lead.rating) html += '<div class="meta">Ваша оценка: ' + stars(lead.rating) + '</div>';
+    if (lead.payment) {
+      html += '<a class="pay" target="_blank" rel="noopener" href="' +
+        esc(lead.payment.url) + '">Оплатить' +
+        (lead.payment.amount ? ' ' + esc(lead.payment.amount) : '') + '</a>';
+    }
+    if (lead.dialogue && lead.dialogue.length) {
+      html += '<details><summary>Переписка (' + lead.dialogue.length + ')</summary>';
+      lead.dialogue.forEach(function (m) {
+        var team = m.author === 'Команда';
+        html += '<div class="msg' + (team ? ' team' : '') + '"><span class="who">' +
+          (team ? 'Команда NIL' : 'Вы') + '</span><span class="at">' + esc(m.at) +
+          '</span><div>' + esc(m.text).replace(/\n/g, '<br>') + '</div></div>';
+      });
+      html += '</details>';
+    }
+    html += '<div class="reply"><input type="text" maxlength="4000" placeholder="Сообщение команде…" id="in-' +
+      esc(lead.id) + '"><button onclick="window.__reply(\'' + esc(lead.id) + '\')">Отправить</button></div>';
+    html += '<div class="note" id="st-' + esc(lead.id) + '"></div>';
+    html += '</div>';
+    return html;
+  }
+  function render(data) {
+    document.getElementById('sub').textContent =
+      (data.user && data.user.name ? data.user.name + ' · ' : '') +
+      (platform === 'max' ? 'MAX' : 'Telegram');
+    var html = '';
+    if (data.sla) html += '<div class="sla">' + esc(data.sla) + '</div>';
+    if (!data.leads || !data.leads.length) {
+      html += '<div class="card">Заявок пока нет. Оставьте заявку в боте командой /start.</div>';
+    } else {
+      data.leads.forEach(function (lead) { html += leadCard(lead); });
+    }
+    if (data.referral && data.referral.link) {
+      html += '<div class="card"><div class="row"><span class="lid">🤝 Приведи друга — скидка ' +
+        esc(data.referral.percent) + '%</span><button class="copy" onclick="window.__copy()">Копировать</button></div>' +
+        '<div class="ref-link" id="reflink">' + esc(data.referral.link) + '</div>' +
+        '<div class="note">Друг получит скидку на первую заявку, вы — на следующую.</div></div>';
+    }
+    if (data.site_url) {
+      html += '<div class="note" style="text-align:center;margin-top:16px">' +
+        '<a href="' + esc(data.site_url) + '" target="_blank" rel="noopener" ' +
+        'style="color:var(--accent)">Портфолио и услуги NIL</a></div>';
+    }
+    document.getElementById('content').innerHTML = html;
+  }
+  window.__reply = function (leadId) {
+    var input = document.getElementById('in-' + leadId);
+    var status = document.getElementById('st-' + leadId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = 'Введите текст сообщения.'; return; }
+    status.textContent = 'Отправляем…';
+    api('/api/miniapp/reply', {
+      platform: platform, init_data: initData, lead_id: leadId, text: text
+    }).then(function (res) {
+      if (res.ok) {
+        status.textContent = '✓ ' + (res.message || 'Отправлено команде.');
+        input.value = '';
+        load(true);
+      } else {
+        status.innerHTML = '<span class="err">' + esc(res.error || 'Ошибка отправки') + '</span>';
+      }
+    }).catch(function () {
+      status.innerHTML = '<span class="err">Нет связи с сервером.</span>';
+    });
+  };
+  window.__copy = function () {
+    var el = document.getElementById('reflink');
+    if (!el) return;
+    var text = el.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text);
+    } else {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+    }
+  };
+  function load(quiet) {
+    if (!platform || !initData) {
+      document.getElementById('sub').textContent = '';
+      document.getElementById('content').innerHTML =
+        '<div class="center">Откройте личный кабинет кнопкой «Открыть личный кабинет» ' +
+        'в боте NIL (команда /my) — здесь появятся ваши заявки, статусы и оплата.</div>';
+      return;
+    }
+    api('/api/miniapp/me', {platform: platform, init_data: initData})
+      .then(function (data) {
+        if (!data.ok) throw new Error(data.error || 'Ошибка авторизации');
+        render(data);
+      })
+      .catch(function (e) {
+        if (!quiet) {
+          document.getElementById('content').innerHTML =
+            '<div class="center err">Не удалось загрузить кабинет: ' + esc(e.message) +
+            '<br>Попробуйте открыть его заново из бота.</div>';
+        }
+      });
+  }
+  // Мосты мессенджеров: тема, разворот окна, кнопка «назад».
+  function bridge(url, ready) {
+    var s = document.createElement('script');
+    s.src = url;
+    s.onload = function () { try { ready(); } catch (e) {} };
+    document.head.appendChild(s);
+  }
+  if (platform === 'telegram') {
+    bridge('https://telegram.org/js/telegram-web-app.js', function () {
+      var wa = window.Telegram.WebApp;
+      wa.ready(); wa.expand();
+      if (wa.setHeaderColor) wa.setHeaderColor('#05070e');
+      if (wa.setBackgroundColor) wa.setBackgroundColor('#05070e');
+    });
+  } else if (platform === 'max') {
+    bridge('https://st.max.ru/js/max-web-app.js', function () {
+      if (window.WebApp && window.WebApp.ready) window.WebApp.ready();
+    });
+  }
+  load(false);
+})();
+</script>
+</body>
+</html>
