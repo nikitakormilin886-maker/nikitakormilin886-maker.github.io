@@ -109,7 +109,7 @@
   function api(path, body) {
     return fetch(apiBase + path, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
+      headers: {'Content-Type': 'application/json', 'bypass-tunnel-reminder': 'true'},
       body: JSON.stringify(body)
     }).then(function (r) { return r.json(); });
   }
