@@ -60,12 +60,15 @@ python -m http.server 8080
 
 | Что | Значение |
 |---|---|
-| Telegram | `@Nikitka21` → `t.me/Nikitka21` |
-| MAX | профиль `max.ru/u/f9LH…OFT8` |
+| Telegram-бот NIL | `@Nil_brief_bot` → `t.me/Nil_brief_bot?start=site` (источник «сайт») |
+| MAX-бот NIL | `@se15286715_1_bot` → `max.ru/se15286715_1_bot` |
+| Telegram (напрямую) | `@Nikitka21` → `t.me/Nikitka21` |
+| MAX (напрямую) | профиль `max.ru/u/f9LH…OFT8` |
 | Адрес сайта | `https://nikitakormilin886-maker.github.io/` |
 
-В блоке контактов только две кнопки — Telegram и MAX. Email и GitHub из секции
-`#contact` убраны; если понадобятся, добавьте их рядом по образцу `.contact-tile`.
+В блоке контактов четыре кнопки: боты NIL в Telegram и MAX (первыми) и личные
+профили для прямой связи. Email и GitHub из секции `#contact` убраны; если
+понадобятся, добавьте их рядом по образцу `.contact-tile`.
 
 Если меняете логин в Telegram/MAX или покупаете домен — обновите ссылки и текст в секции
 `#contact`, а также `canonical`, `og:url`, `og:image` и JSON-LD в `<head>`.
